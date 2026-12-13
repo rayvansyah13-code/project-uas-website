@@ -386,7 +386,7 @@
                                     <!-- GAMBAR -->
                                     <td>
                                         <img
-                                            src="{{ asset('storage/' . ltrim($dessert->gambar, '/')) }}"
+                                            src="{{ asset(ltrim($dessert->gambar, '/')) }}"
                                             class="dessert-image"
                                             alt="{{ $dessert->nama_dessert }}"
                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">

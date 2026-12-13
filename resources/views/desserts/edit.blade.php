@@ -189,8 +189,8 @@
     <aside class="sidebar">
 
         <div class="brand">
-    <i class="bi bi-cake2"></i> DESSERT
-</div>
+            <i class="bi bi-cake2"></i> DESSERT
+        </div>
 
         <div class="menu-label">MENU UTAMA</div>
 
@@ -273,7 +273,7 @@
                         <label class="form-label">Gambar Dessert</label>
 
                         <div class="mb-2">
-                            <img src="{{ asset('storage/' . ltrim($dessert->gambar, '/')) }}"
+                            <img src="{{ asset(ltrim($dessert->gambar, '/')) }}"
                                  width="120"
                                  height="100"
                                  style="object-fit:cover;"
@@ -389,16 +389,16 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-    document.addEventListener('keydown', function(event) {
-        if (
-            (event.ctrlKey || event.metaKey) &&
-            event.key.toLowerCase() === 'p'
-        ) {
-            event.preventDefault();
-            alert('Maaf, fitur cetak halaman tidak diizinkan!');
-        }
-    });
-</script>
+        document.addEventListener('keydown', function(event) {
+            if (
+                (event.ctrlKey || event.metaKey) &&
+                event.key.toLowerCase() === 'p'
+            ) {
+                event.preventDefault();
+                alert('Maaf, fitur cetak halaman tidak diizinkan!');
+            }
+        });
+    </script>
 
 </body>
 </html>

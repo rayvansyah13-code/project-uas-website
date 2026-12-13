@@ -125,8 +125,8 @@
 
                     <td class="foto">
                         @php
-                            $pathGambar = storage_path(
-                                'app/public/' . $dessert->gambar
+                            $pathGambar = public_path(
+                                ltrim($dessert->gambar ?? '', '/')
                             );
                         @endphp
 

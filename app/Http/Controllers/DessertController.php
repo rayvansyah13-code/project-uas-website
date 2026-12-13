@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Dessert;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class DessertController extends Controller
@@ -34,8 +34,20 @@ class DessertController extends Controller
             'kategori' => 'required|string|max:100',
         ]);
 
-        $validated['gambar'] = $request->file('gambar')
-            ->store('desserts', 'public');
+        // Membuat folder jika belum tersedia
+        $folderGambar = public_path('desserts');
+
+        if (!File::exists($folderGambar)) {
+            File::makeDirectory($folderGambar, 0755, true);
+        }
+
+        // Menyimpan gambar ke public/desserts
+        $namaGambar = uniqid() . '.' .
+            $request->file('gambar')->getClientOriginalExtension();
+
+        $request->file('gambar')->move($folderGambar, $namaGambar);
+
+        $validated['gambar'] = 'desserts/' . $namaGambar;
 
         Dessert::create($validated);
 
@@ -67,12 +79,30 @@ class DessertController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
+
+            // Menghapus gambar lama jika berada di folder publik
             if ($dessert->gambar) {
-                Storage::disk('public')->delete($dessert->gambar);
+                $gambarLama = public_path($dessert->gambar);
+
+                if (File::exists($gambarLama)) {
+                    File::delete($gambarLama);
+                }
             }
 
-            $validated['gambar'] = $request->file('gambar')
-                ->store('desserts', 'public');
+            // Membuat folder jika belum tersedia
+            $folderGambar = public_path('desserts');
+
+            if (!File::exists($folderGambar)) {
+                File::makeDirectory($folderGambar, 0755, true);
+            }
+
+            // Menyimpan gambar baru
+            $namaGambar = uniqid() . '.' .
+                $request->file('gambar')->getClientOriginalExtension();
+
+            $request->file('gambar')->move($folderGambar, $namaGambar);
+
+            $validated['gambar'] = 'desserts/' . $namaGambar;
         }
 
         $dessert->update($validated);
@@ -85,7 +115,11 @@ class DessertController extends Controller
     public function destroy(Dessert $dessert)
     {
         if ($dessert->gambar) {
-            Storage::disk('public')->delete($dessert->gambar);
+            $gambar = public_path($dessert->gambar);
+
+            if (File::exists($gambar)) {
+                File::delete($gambar);
+            }
         }
 
         $dessert->delete();
