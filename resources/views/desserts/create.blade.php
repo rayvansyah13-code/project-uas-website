@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Dessert - Admin</title>
 
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
@@ -163,16 +166,21 @@
             border-radius: 6px;
         }
 
-        .btn-primary {
-            background: #5368d5;
-            border-color: #5368d5;
+        /* TOMBOL SIMPAN KUNING */
+        .btn-simpan {
+            background: #ffb900;
+            border: 1px solid #ffb900;
+            color: #212529;
+            font-weight: 600;
         }
 
-        .btn-primary:hover {
-            background: #4054bd;
-            border-color: #4054bd;
+        .btn-simpan:hover {
+            background: #e5a700;
+            border-color: #e5a700;
+            color: #212529;
         }
 
+        /* FOOTER */
         .footer {
             background: white;
             padding: 18px 25px;
@@ -282,6 +290,7 @@
     <!-- MAIN CONTENT -->
     <div class="main-content">
 
+        <!-- TOPBAR -->
         <div class="topbar">
             <span class="admin-name">
                 <i class="bi bi-person-circle me-1"></i>
@@ -296,6 +305,7 @@
                 Data Dessert / Tambah Dessert
             </div>
 
+            <!-- FORM CARD -->
             <div class="form-card">
 
                 <div class="form-title">
@@ -319,30 +329,40 @@
 
                     @csrf
 
+                    <!-- GAMBAR -->
                     <div class="mb-3">
                         <label class="form-label">Gambar Dessert</label>
-                        <input type="file" name="gambar"
+
+                        <input type="file"
+                               name="gambar"
                                class="form-control"
-                               accept="image/*" required>
+                               accept="image/*"
+                               required>
 
                         @error('gambar')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
 
+                    <!-- NAMA -->
                     <div class="mb-3">
                         <label class="form-label">Nama Dessert</label>
-                        <input type="text" name="nama_dessert"
+
+                        <input type="text"
+                               name="nama_dessert"
                                class="form-control"
-                               value="{{ old('nama_dessert') }}" required>
+                               value="{{ old('nama_dessert') }}"
+                               required>
 
                         @error('nama_dessert')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
 
+                    <!-- KOMPOSISI -->
                     <div class="mb-3">
                         <label class="form-label">Komposisi</label>
+
                         <textarea name="komposisi"
                                   class="form-control"
                                   rows="3"
@@ -353,18 +373,23 @@
                         @enderror
                     </div>
 
+                    <!-- HARGA -->
                     <div class="mb-3">
                         <label class="form-label">Harga (Rp)</label>
-                        <input type="number" name="harga"
+
+                        <input type="number"
+                               name="harga"
                                class="form-control"
                                value="{{ old('harga') }}"
-                               min="0" required>
+                               min="0"
+                               required>
 
                         @error('harga')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
 
+                    <!-- KATEGORI -->
                     <div class="mb-4">
                         <label class="form-label">Kategori</label>
 
@@ -384,17 +409,20 @@
                         @enderror
                     </div>
 
+                    <!-- TOMBOL -->
                     <div class="d-flex justify-content-between">
+
                         <a href="{{ route('admin.desserts.index') }}"
                            class="btn btn-secondary">
                             <i class="bi bi-arrow-left me-1"></i>
                             Kembali
                         </a>
 
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-simpan">
                             <i class="bi bi-save me-1"></i>
                             Simpan Dessert
                         </button>
+
                     </div>
 
                 </form>
@@ -403,6 +431,7 @@
 
         </main>
 
+        <!-- FOOTER -->
         <footer class="footer">
             <span>© 2026 Dessert Store Admin</span>
             <span>Admin Panel</span>
@@ -410,6 +439,7 @@
 
     </div>
 
+    <!-- BLOKIR CTRL + P -->
     <script>
         document.addEventListener('keydown', function(event) {
             if (
