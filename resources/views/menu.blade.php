@@ -134,7 +134,7 @@
                 <div class="card dessert-card shadow-sm">
 
                     <img
-                        src="{{ asset('storage/' . $dessert->gambar) }}"
+                        src="{{ asset(ltrim($dessert->gambar, '/')) }}"
                         class="dessert-img"
                         alt="{{ $dessert->nama_dessert }}">
 
