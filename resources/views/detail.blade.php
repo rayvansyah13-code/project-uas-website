@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $dessert->nama_dessert }} - Dessert Store</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -42,6 +43,7 @@
         }
     </style>
 </head>
+
 <body>
 
 <nav class="navbar navbar-dark">
@@ -53,21 +55,24 @@
 </nav>
 
 <div class="container py-5">
+
     <a href="{{ route('menu') }}" class="btn btn-outline-secondary mb-4">
         &larr; Kembali ke Menu
     </a>
 
     <div class="detail-card">
         <div class="row g-4 align-items-center">
+
             <div class="col-md-6">
                 <img
-                    src="{{ asset('storage/' . $dessert->gambar) }}"
+                    src="{{ asset(ltrim($dessert->gambar, '/')) }}"
                     class="dessert-image"
                     alt="{{ $dessert->nama_dessert }}"
                 >
             </div>
 
             <div class="col-md-6">
+
                 <span class="badge bg-warning text-dark mb-3">
                     {{ $dessert->kategori }}
                 </span>
@@ -81,13 +86,16 @@
                 </h4>
 
                 <h5>Komposisi</h5>
+
                 <p class="text-secondary">
                     {{ $dessert->komposisi }}
                 </p>
 
             </div>
+
         </div>
     </div>
+
 </div>
 
 <script>
